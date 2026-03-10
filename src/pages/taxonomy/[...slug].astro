@@ -1,0 +1,258 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../../layouts/Layout.astro';
+
+// Generate static paths for all species
+export async function getStaticPaths() {
+  const speciesEntries = await getCollection('species');
+  return speciesEntries.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await entry.render();
+
+// IUCN status colors mapping
+const iucnStatusClasses: Record<string, string> = {
+  'Extinct': 'iucn-extinct',
+  'Extinct in the Wild': 'iucn-extinct',
+  'Critically Endangered': 'iucn-critically-endangered',
+  'Endangered': 'iucn-endangered',
+  'Vulnerable': 'iucn-vulnerable',
+  'Near Threatened': 'iucn-near-threatened',
+  'Least Concern': 'iucn-least-concern',
+  'Data Deficient': 'iucn-data-deficient',
+  'Not Evaluated': 'iucn-not-evaluated',
+};
+
+// Get related species (same genus)
+const allSpecies = await getCollection('species');
+const relatedSpecies = allSpecies
+  .filter((s) => s.data.genus === entry.data.genus && s.slug !== entry.slug)
+  .slice(0, 3);
+---
+
+<Layout 
+  title={entry.data.title}
+  description={entry.data.description || `Taxonomic information for ${entry.data.title}`}
+>
+  <!-- Hero Section -->
+  <section class="relative bg-gradient-to-br from-botanical-900 via-botanical-800 to-botanical-700">
+    <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg%20width%3D%2260%22%20height%3D%2260%22%20viewBox%3D%220%200%2060%2060%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Cg%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.05%22%3E%3Cpath%20d%3D%22M36%2034v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6%2034v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6%204V0H4v4H0v2h4v4h2V6h4V4H6z%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E')] opacity-20"></div>
+    
+    <div class="container-custom relative py-12 md:py-16">
+      <!-- Breadcrumbs -->
+      <nav class="flex items-center text-sm text-botanical-200 mb-6">
+        <a href="/" class="hover:text-white transition-colors">Home</a>
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mx-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+        </svg>
+        <a href="/taxonomy" class="hover:text-white transition-colors">Taxonomy</a>
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mx-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+        </svg>
+        <span class="text-white italic font-serif">{entry.data.title}</span>
+      </nav>
+      
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6">
+        <div>
+          <!-- Genus Link -->
+          <a 
+            href={`/taxonomy#${entry.data.genus.toLowerCase()}`}
+            class="inline-flex items-center text-botanical-200 hover:text-white transition-colors mb-2"
+          >
+            <span class="italic font-serif text-lg">Genus {entry.data.genus}</span>
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+          </a>
+          
+          <!-- Scientific Name -->
+          <h1 class="font-serif text-4xl md:text-6xl font-bold text-white mb-2">
+            <span class="italic">{entry.data.title}</span>
+            <span class="text-2xl md:text-3xl font-normal text-botanical-200 ml-2">{entry.data.author}</span>
+          </h1>
+          
+          {entry.data.common_name && (
+            <p class="text-xl text-botanical-100">{entry.data.common_name}</p>
+          )}
+        </div>
+        
+        <!-- IUCN Status -->
+        <div class="flex items-center">
+          <span class="text-sm text-botanical-200 mr-3">IUCN Status:</span>
+          <span class={iucnStatusClasses[entry.data.status_iucn] || 'iucn-not-evaluated'}>
+            {entry.data.status_iucn}
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Main Content -->
+  <section class="section-padding bg-slate-50">
+    <div class="container-custom">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- Main Content Column -->
+        <div class="lg:col-span-2">
+          <!-- Image -->
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden mb-8">
+            <div class="aspect-[16/9] bg-gradient-to-br from-botanical-100 to-slate-100 relative">
+              {entry.data.image ? (
+                <img 
+                  src={entry.data.image} 
+                  alt={entry.data.title}
+                  class="w-full h-full object-cover"
+                />
+              ) : (
+                <div class="absolute inset-0 flex items-center justify-center">
+                  <div class="text-center p-8">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-24 w-24 mx-auto text-botanical-300 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                    <span class="text-lg text-botanical-400 font-medium">Image unavailable</span>
+                  </div>
+                </div>
+              )}
+            </div>
+          </div>
+          
+          <!-- Article Content -->
+          <article class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8 md:p-10">
+            <div class="prose prose-lg max-w-none prose-headings:font-serif prose-headings:text-slate-900 prose-p:text-slate-600 prose-a:text-botanical-700 prose-a:no-underline hover:prose-a:underline prose-strong:text-slate-900">
+              <Content />
+            </div>
+          </article>
+        </div>
+        
+        <!-- Sidebar -->
+        <aside class="space-y-6">
+          <!-- Quick Info Card -->
+          <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+            <h3 class="font-serif text-xl font-semibold text-slate-900 mb-4">Quick Information</h3>
+            
+            <dl class="space-y-4">
+              {entry.data.year_described && (
+                <div>
+                  <dt class="text-sm font-medium text-slate-500 mb-1">Year Described</dt>
+                  <dd class="text-slate-900">{entry.data.year_described}</dd>
+                </div>
+              )}
+              
+              {entry.data.habitat && (
+                <div>
+                  <dt class="text-sm font-medium text-slate-500 mb-1">Habitat</dt>
+                  <dd class="text-slate-900">{entry.data.habitat}</dd>
+                </div>
+              )}
+              
+              {entry.data.distribution && entry.data.distribution.length > 0 && (
+                <div>
+                  <dt class="text-sm font-medium text-slate-500 mb-2">Distribution</dt>
+                  <dd class="flex flex-wrap gap-1.5">
+                    {entry.data.distribution.map((location) => (
+                      <span class="px-2 py-1 bg-slate-100 text-slate-700 text-xs rounded-md font-medium">
+                        {location}
+                      </span>
+                    ))}
+                  </dd>
+                </div>
+              )}
+              
+              {entry.data.tags && entry.data.tags.length > 0 && (
+                <div>
+                  <dt class="text-sm font-medium text-slate-500 mb-2">Tags</dt>
+                  <dd class="flex flex-wrap gap-1.5">
+                    {entry.data.tags.map((tag) => (
+                      <span class="px-2 py-1 bg-botanical-50 text-botanical-700 text-xs rounded-md font-medium">
+                        {tag}
+                      </span>
+                    ))}
+                  </dd>
+                </div>
+              )}
+            </dl>
+          </div>
+          
+          <!-- Citation Card -->
+          <div class="bg-botanical-900 rounded-2xl p-6 text-white">
+            <h3 class="font-serif text-lg font-semibold mb-3">How to Cite</h3>
+            <p class="text-sm text-botanical-100 mb-4">
+              Use the following format when citing this species in your research:
+            </p>
+            <div class="bg-white/10 rounded-lg p-4 text-sm font-mono text-botanical-100">
+              <span class="italic">{entry.data.title}</span> {entry.data.author}. 
+              Melastomataceae Archive. {entry.data.pubDate.getFullYear()}.
+            </div>
+            <button 
+              onclick="navigator.clipboard.writeText(`${entry.data.title} ${entry.data.author}. Melastomataceae Archive. ${entry.data.pubDate.getFullYear()}.`)"
+              class="mt-3 w-full py-2 bg-white/10 hover:bg-white/20 rounded-lg text-sm font-medium transition-colors flex items-center justify-center"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              Copy Citation
+            </button>
+          </div>
+          
+          <!-- Related Species -->
+          {relatedSpecies.length > 0 && (
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+              <h3 class="font-serif text-xl font-semibold text-slate-900 mb-4">
+                Related Species in <span class="italic">{entry.data.genus}</span>
+              </h3>
+              
+              <div class="space-y-4">
+                {relatedSpecies.map((species) => (
+                  <a 
+                    href={`/taxonomy/${species.slug}`}
+                    class="block p-4 rounded-xl bg-slate-50 hover:bg-botanical-50 transition-colors group"
+                  >
+                    <h4 class="font-serif text-lg font-medium text-slate-900 group-hover:text-botanical-900">
+                      <span class="italic">{species.data.title}</span>
+                      <span class="text-sm text-slate-500 ml-1">{species.data.author}</span>
+                    </h4>
+                    {species.data.description && (
+                      <p class="text-sm text-slate-600 mt-1 line-clamp-2">
+                        {species.data.description}
+                      </p>
+                    )}
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
+        </aside>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Navigation Footer -->
+  <section class="bg-white border-t border-slate-200">
+    <div class="container-custom py-8">
+      <div class="flex items-center justify-between">
+        <a 
+          href="/taxonomy"
+          class="inline-flex items-center text-slate-600 hover:text-botanical-900 transition-colors"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+          </svg>
+          Back to Taxonomy
+        </a>
+        
+        <button 
+          onclick="window.scrollTo({top: 0, behavior: 'smooth'})"
+          class="inline-flex items-center text-slate-600 hover:text-botanical-900 transition-colors"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18" />
+          </svg>
+          Back to Top
+        </button>
+      </div>
+    </div>
+  </section>
+</Layout>

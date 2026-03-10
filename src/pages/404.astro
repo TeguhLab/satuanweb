@@ -1,0 +1,64 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Page Not Found" description="The page you are looking for does not exist.">
+  <section class="min-h-[70vh] flex items-center justify-center bg-slate-50">
+    <div class="container-custom text-center py-16">
+      <!-- 404 Illustration -->
+      <div class="mb-8">
+        <div class="w-32 h-32 mx-auto rounded-full bg-botanical-100 flex items-center justify-center">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 text-botanical-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+        </div>
+      </div>
+      
+      <!-- Error Code -->
+      <h1 class="font-serif text-8xl md:text-9xl font-bold text-botanical-900 mb-4">
+        404
+      </h1>
+      
+      <!-- Message -->
+      <h2 class="font-serif text-3xl md:text-4xl font-semibold text-slate-900 mb-4">
+        Page Not Found
+      </h2>
+      <p class="text-lg text-slate-600 max-w-md mx-auto mb-8">
+        Sorry, the page you are looking for doesn't exist or has been moved. 
+        It might have been uprooted!
+      </p>
+      
+      <!-- Action Buttons -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="/" class="btn-primary">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+          </svg>
+          Back to Home
+        </a>
+        <a href="/taxonomy" class="btn-secondary">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          Explore Database
+        </a>
+      </div>
+      
+      <!-- Suggested Links -->
+      <div class="mt-16 pt-8 border-t border-slate-200">
+        <p class="text-sm text-slate-500 mb-4">You might be looking for:</p>
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <a href="/taxonomy" class="px-4 py-2 bg-white rounded-lg text-slate-700 hover:text-botanical-900 hover:bg-botanical-50 transition-colors border border-slate-200">
+            Taxonomy
+          </a>
+          <a href="/blog" class="px-4 py-2 bg-white rounded-lg text-slate-700 hover:text-botanical-900 hover:bg-botanical-50 transition-colors border border-slate-200">
+            Blog
+          </a>
+          <a href="/about" class="px-4 py-2 bg-white rounded-lg text-slate-700 hover:text-botanical-900 hover:bg-botanical-50 transition-colors border border-slate-200">
+            About
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,113 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base styles */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply bg-slate-50 text-slate-900 font-sans antialiased;
+  }
+  
+  /* Scientific names should always be italic and serif */
+  .scientific-name {
+    @apply font-serif italic;
+  }
+  
+  /* Genus names - capitalized, italic, serif */
+  .genus-name {
+    @apply font-serif italic capitalize;
+  }
+  
+  /* Author citations - normal, not italic */
+  .author-citation {
+    @apply font-sans text-slate-600 text-sm normal-case;
+  }
+}
+
+@layer components {
+  /* Custom button styles */
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-6 py-3 bg-botanical-900 text-white font-medium rounded-lg transition-all duration-300 hover:bg-botanical-800 hover:shadow-lg hover:-translate-y-0.5;
+  }
+  
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-6 py-3 bg-white text-botanical-900 border-2 border-botanical-900 font-medium rounded-lg transition-all duration-300 hover:bg-botanical-50;
+  }
+  
+  /* Card hover effect */
+  .species-card {
+    @apply bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1 hover:border-botanical-300;
+  }
+  
+  /* Navigation link styles */
+  .nav-link {
+    @apply text-slate-700 font-medium transition-colors duration-200 hover:text-botanical-900 relative;
+  }
+  
+  .nav-link::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-0 h-0.5 bg-botanical-900 transition-all duration-300;
+  }
+  
+  .nav-link:hover::after {
+    @apply w-full;
+  }
+  
+  /* Section spacing */
+  .section-padding {
+    @apply py-16 md:py-24 px-4 sm:px-6 lg:px-8;
+  }
+  
+  /* Container */
+  .container-custom {
+    @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  
+  /* IUCN Status badges */
+  .iucn-extinct {
+    @apply bg-slate-900 text-white px-3 py-1 rounded-full text-xs font-semibold;
+  }
+  .iucn-critically-endangered {
+    @apply bg-red-700 text-white px-3 py-1 rounded-full text-xs font-semibold;
+  }
+  .iucn-endangered {
+    @apply bg-red-500 text-white px-3 py-1 rounded-full text-xs font-semibold;
+  }
+  .iucn-vulnerable {
+    @apply bg-orange-500 text-white px-3 py-1 rounded-full text-xs font-semibold;
+  }
+  .iucn-near-threatened {
+    @apply bg-yellow-500 text-slate-900 px-3 py-1 rounded-full text-xs font-semibold;
+  }
+  .iucn-least-concern {
+    @apply bg-green-500 text-white px-3 py-1 rounded-full text-xs font-semibold;
+  }
+  .iucn-data-deficient {
+    @apply bg-slate-400 text-white px-3 py-1 rounded-full text-xs font-semibold;
+  }
+  .iucn-not-evaluated {
+    @apply bg-slate-300 text-slate-700 px-3 py-1 rounded-full text-xs font-semibold;
+  }
+}
+
+@layer utilities {
+  /* Gradient backgrounds */
+  .gradient-botanical {
+    background: linear-gradient(135deg, #064e3b 0%, #065f46 50%, #047857 100%);
+  }
+  
+  .gradient-hero {
+    background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 50%, #a7f3d0 100%);
+  }
+  
+  /* Text gradient */
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-botanical-900 to-botanical-600;
+  }
+}

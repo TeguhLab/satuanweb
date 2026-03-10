@@ -1,0 +1,283 @@
+---
+import Layout from '../layouts/Layout.astro';
+
+// Featured genus data
+const featuredGenera = [
+  {
+    name: 'Pternandra',
+    author: 'Jack',
+    year: 1822,
+    description: 'A genus of small to medium trees distributed across Southeast Asia, characterized by their distinctive 4-merous flowers and fleshy fruits.',
+    speciesCount: 12,
+    image: '/images/genus-pternandra.jpg',
+    href: '/taxonomy#pternandra'
+  },
+  {
+    name: 'Sonerila',
+    author: 'Roxb.',
+    year: 1795,
+    description: 'Herbs or subshrubs found in tropical Asia, known for their delicate trimerous flowers and often brightly colored leaves.',
+    speciesCount: 175,
+    image: '/images/genus-sonerila.jpg',
+    href: '/taxonomy#sonerila'
+  },
+  {
+    name: 'Melastoma',
+    author: 'L.',
+    year: 1753,
+    description: 'The type genus of the family, comprising shrubs with showy purple to pink flowers and distinctive 5-7 nerved leaves.',
+    speciesCount: 100,
+    image: '/images/genus-melastoma.jpg',
+    href: '/taxonomy#melastoma'
+  }
+];
+
+// Latest statistics
+const stats = [
+  { label: 'Genera', value: '188+' },
+  { label: 'Species', value: '5,000+' },
+  { label: 'Publications', value: '120+' },
+  { label: 'Researchers', value: '50+' }
+];
+---
+
+<Layout title="Home" description="Welcome to Melastomataceae Archive - A comprehensive botanical database for the Melastomataceae family">
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden">
+    <!-- Background Pattern -->
+    <div class="absolute inset-0 gradient-hero opacity-50"></div>
+    <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg%20width%3D%2260%22%20height%3D%2260%22%20viewBox%3D%220%200%2060%2060%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Cg%20fill%3D%22%23064757%22%20fill-opacity%3D%220.05%22%3E%3Cpath%20d%3D%22M36%2034v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6%2034v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6%204V0H4v4H0v2h4v4h2V6h4V4H6z%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E')] opacity-30"></div>
+    
+    <div class="container-custom relative">
+      <div class="py-20 md:py-32 lg:py-40">
+        <div class="max-w-4xl mx-auto text-center">
+          <!-- Badge -->
+          <div class="inline-flex items-center px-4 py-2 bg-white/80 backdrop-blur-sm rounded-full border border-botanical-200 mb-8">
+            <span class="w-2 h-2 bg-botanical-500 rounded-full mr-2 animate-pulse"></span>
+            <span class="text-sm font-medium text-botanical-900">Botanical Research Database</span>
+          </div>
+          
+          <!-- Main Title -->
+          <h1 class="font-serif text-5xl md:text-7xl lg:text-8xl font-bold text-slate-900 mb-6 leading-tight">
+            <span class="scientific-name italic text-botanical-900">Melastomataceae</span>
+          </h1>
+          
+          <!-- Subtitle -->
+          <p class="text-xl md:text-2xl text-slate-600 mb-4 font-light">
+            A Comprehensive Taxonomic Archive
+          </p>
+          
+          <!-- Description -->
+          <p class="text-lg text-slate-500 max-w-2xl mx-auto mb-10 leading-relaxed">
+            Exploring the diversity, systematics, and evolution of one of the largest families of flowering plants. 
+            Dedicated to advancing botanical research and conservation.
+          </p>
+          
+          <!-- CTA Buttons -->
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a href="/taxonomy" class="btn-primary w-full sm:w-auto">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+              Explore Database
+            </a>
+            <a href="/blog" class="btn-secondary w-full sm:w-auto">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
+              </svg>
+              Read Research
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Decorative Elements -->
+    <div class="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-slate-50 to-transparent"></div>
+  </section>
+  
+  <!-- Statistics Section -->
+  <section class="section-padding bg-white border-y border-slate-200">
+    <div class="container-custom">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+        {stats.map((stat) => (
+          <div class="text-center">
+            <div class="text-4xl md:text-5xl font-serif font-bold text-botanical-900 mb-2">
+              {stat.value}
+            </div>
+            <div class="text-sm font-medium text-slate-500 uppercase tracking-wider">
+              {stat.label}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+  
+  <!-- Featured Genera Section -->
+  <section class="section-padding">
+    <div class="container-custom">
+      <!-- Section Header -->
+      <div class="text-center mb-16">
+        <span class="text-sm font-semibold text-botanical-600 uppercase tracking-wider mb-2 block">Featured Taxa</span>
+        <h2 class="font-serif text-4xl md:text-5xl font-bold text-slate-900 mb-4">
+          Major Genera
+        </h2>
+        <p class="text-lg text-slate-600 max-w-2xl mx-auto">
+          Explore the most diverse and well-studied genera within the Melastomataceae family.
+        </p>
+      </div>
+      
+      <!-- Genera Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {featuredGenera.map((genus) => (
+          <a 
+            href={genus.href}
+            class="group bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden transition-all duration-300 hover:shadow-xl hover:-translate-y-1 hover:border-botanical-300"
+          >
+            <!-- Image Placeholder -->
+            <div class="aspect-[4/3] bg-gradient-to-br from-botanical-100 to-botanical-200 relative overflow-hidden">
+              <div class="absolute inset-0 flex items-center justify-center">
+                <div class="text-center">
+                  <span class="font-serif italic text-3xl text-botanical-800">{genus.name.charAt(0)}</span>
+                </div>
+              </div>
+              <!-- Hover Overlay -->
+              <div class="absolute inset-0 bg-botanical-900/0 group-hover:bg-botanical-900/10 transition-colors duration-300"></div>
+            </div>
+            
+            <!-- Content -->
+            <div class="p-6">
+              <div class="flex items-baseline justify-between mb-3">
+                <h3 class="font-serif text-2xl font-semibold text-slate-900 group-hover:text-botanical-900 transition-colors">
+                  <span class="italic">{genus.name}</span>
+                </h3>
+                <span class="text-sm text-slate-400 font-medium">{genus.year}</span>
+              </div>
+              
+              <p class="text-sm text-slate-500 mb-2">
+                <span class="author-citation">{genus.author}</span>
+              </p>
+              
+              <p class="text-slate-600 text-sm leading-relaxed mb-4 line-clamp-3">
+                {genus.description}
+              </p>
+              
+              <div class="flex items-center justify-between pt-4 border-t border-slate-100">
+                <span class="text-sm font-medium text-botanical-700">
+                  {genus.speciesCount} species
+                </span>
+                <span class="inline-flex items-center text-sm font-medium text-botanical-900 group-hover:translate-x-1 transition-transform">
+                  Explore
+                  <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+      
+      <!-- View All Button -->
+      <div class="text-center mt-12">
+        <a href="/taxonomy" class="inline-flex items-center px-8 py-4 bg-botanical-900 text-white font-medium rounded-xl transition-all duration-300 hover:bg-botanical-800 hover:shadow-lg hover:-translate-y-0.5">
+          View All Genera
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Research Highlights Section -->
+  <section class="section-padding bg-slate-100">
+    <div class="container-custom">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <!-- Content -->
+        <div>
+          <span class="text-sm font-semibold text-botanical-600 uppercase tracking-wider mb-2 block">Research Focus</span>
+          <h2 class="font-serif text-4xl md:text-5xl font-bold text-slate-900 mb-6">
+            Advancing Botanical Knowledge
+          </h2>
+          <p class="text-lg text-slate-600 mb-6 leading-relaxed">
+            Our research spans multiple disciplines including taxonomy, phylogenetics, biogeography, 
+            and conservation biology. We collaborate with institutions worldwide to document and 
+            understand the incredible diversity of Melastomataceae.
+          </p>
+          
+          <ul class="space-y-4 mb-8">
+            {[
+              'Comprehensive taxonomic revisions',
+              'Molecular phylogenetic studies',
+              'Flora and field guide development',
+              'Conservation status assessments'
+            ].map((item) => (
+              <li class="flex items-start">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-botanical-600 mr-3 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+                </svg>
+                <span class="text-slate-700">{item}</span>
+              </li>
+            ))}
+          </ul>
+          
+          <a href="/about" class="btn-primary">
+            Learn About Our Research
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+            </svg>
+          </a>
+        </div>
+        
+        <!-- Visual -->
+        <div class="relative">
+          <div class="aspect-square rounded-2xl bg-gradient-to-br from-botanical-200 via-botanical-100 to-slate-200 flex items-center justify-center">
+            <div class="text-center p-8">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-32 w-32 mx-auto text-botanical-700 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+              </svg>
+              <p class="font-serif italic text-2xl text-botanical-800">Research in Progress</p>
+            </div>
+          </div>
+          <!-- Decorative elements -->
+          <div class="absolute -top-4 -right-4 w-24 h-24 bg-botanical-300 rounded-full opacity-50 blur-2xl"></div>
+          <div class="absolute -bottom-4 -left-4 w-32 h-32 bg-botanical-200 rounded-full opacity-50 blur-2xl"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+  <!-- Call to Action Section -->
+  <section class="section-padding">
+    <div class="container-custom">
+      <div class="relative rounded-3xl overflow-hidden">
+        <!-- Background -->
+        <div class="absolute inset-0 gradient-botanical"></div>
+        <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg%20width%3D%2260%22%20height%3D%2260%22%20viewBox%3D%220%200%2060%2060%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Cg%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.05%22%3E%3Cpath%20d%3D%22M36%2034v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6%2034v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6%204V0H4v4H0v2h4v4h2V6h4V4H6z%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E')] opacity-20"></div>
+        
+        <div class="relative py-16 md:py-24 px-8 md:px-16 text-center">
+          <h2 class="font-serif text-3xl md:text-5xl font-bold text-white mb-4">
+            Contribute to the Archive
+          </h2>
+          <p class="text-lg md:text-xl text-botanical-100 max-w-2xl mx-auto mb-8">
+            Are you a researcher working on Melastomataceae? We welcome contributions including 
+            new species descriptions, taxonomic revisions, and field observations.
+          </p>
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a 
+              href="mailto:research@melastomataceae.org" 
+              class="inline-flex items-center px-8 py-4 bg-white text-botanical-900 font-semibold rounded-xl transition-all duration-300 hover:bg-botanical-50 hover:shadow-lg"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              Contact Research Team
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
